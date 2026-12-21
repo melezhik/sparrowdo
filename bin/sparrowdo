@@ -65,6 +65,7 @@ sub MAIN (
   }
 
   generate-sparrowdo-harness %(
+    bootstrap => $bootstrap,
     config => $path-to-config,
     sparrowfile => $spf,
     ssh-user => $ssh_user,

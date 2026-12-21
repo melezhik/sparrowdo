@@ -6,6 +6,15 @@ rakudo_linux_version=$1
 rakudo_linux_tarball=https://rakudo.org/dl/rakudo/$rakudo_linux_version.tar.gz
 rakudo_linux_install_prefix=$2
 
+install_rakupp()
+{
+  mkdir -p /opt/rakupp
+  export PATH=/opt/rakupp/bin:$PATH
+  rakupp upgrade || \
+  curl -fsSL https://raku.online/install.sh | sh -s -- --raku-alias --yes --dir /opt/rakupp
+  rakupp --info
+}
+
 install_rakudo_linux()
 {
 
@@ -77,16 +86,7 @@ case "$OS" in
         rakupp install --no-test Sparrow6
         rakupp install --no-test Sparky::JobApi
       else
-        source /etc/os-release
-        if [[ "$VERSION_ID" == 9* ]] || [[ "$VERSION_ID" == 10* ]]; then
-          dnf install 'dnf-command(copr)' -y -q
-          dnf copr enable @rocky-testing/rakudo-rpms -y
-          yum install raku-sparrow6 raku-sparky-job-api zef -y -q
-          export PATH=/opt/rakudo/bin:/opt/rakudo/share/perl6/site/bin:$PATH
-        else
-          install_rakudo_linux
-          install_sparrow
-        fi
+        install_rakupp
       fi
     else
       install_rakudo_linux
