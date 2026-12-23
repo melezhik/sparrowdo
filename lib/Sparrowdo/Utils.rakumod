@@ -64,9 +64,6 @@ sub generate-sparrowdo-harness (%args) is export {
 
   $fh.say("# if rakupp is installed, install Sparrow6 during deployment");
 
-  $fh.say("if rakupp --info 1>/dev/null 2>\&1; then start=\$SECONDS; rakupp install --no-test --quiet Sparrow6; echo \"rakupp: Sparrow6 installed in: \$((SECONDS - start)) seconds\"; fi");
-  $fh.say("if rakupp --info 1>/dev/null 2>\&1; then start=\$SECONDS; rakupp install --no-test --quiet Sparky-Job-Api; echo \"rakupp: Sparky-Job-Api installed in: \$((SECONDS - start)) seconds\"; fi");
-
   if %args<type> eq 'docker' {
 
     $fh.say("cd /var/.sparrowdo/env/$prefix/.sparrowdo");
