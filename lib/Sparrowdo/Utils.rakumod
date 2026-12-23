@@ -54,9 +54,15 @@ sub generate-sparrowdo-harness (%args) is export {
 
   $fh.say("eval \$({rakudo-linux-install-prefix()}/{rakudo-linux-version()}/scripts/set-env.sh --quiet 2>/dev/null)");
 
+  $fh.say("# add binaries installed by rakupp");
+
+  $fh.say("export PATH=/opt/rakupp/bin:\$PATH");
+
   $fh.say("# add binaries installed via zef install --to=home");
   
   $fh.say("export PATH=~/.raku/bin/:\$PATH");
+
+  $fh.say("# if rakupp is installed, install Sparrow6 during deployment");
 
   if %args<type> eq 'docker' {
 

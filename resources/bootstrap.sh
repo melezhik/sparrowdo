@@ -6,6 +6,32 @@ rakudo_linux_version=$1
 rakudo_linux_tarball=https://rakudo.org/dl/rakudo/$rakudo_linux_version.tar.gz
 rakudo_linux_install_prefix=$2
 
+install_rakupp()
+{
+  start=$SECONDS
+  mkdir -p /opt/rakupp/bin
+  export PATH=/opt/rakupp/bin:/opt/rakupp/share/rakupp/site/bin:$PATH
+
+  #rakupp upgrade || \
+  #curl -fsSL https://raku.online/install.sh | \
+  #sh -s -- --raku-alias --no-path --yes --dir /opt/rakupp > /dev/null
+
+  # HEADS UP - this is temporary soliltion till this
+  # https://github.com/ash/rakupp/issues/363
+  # is released
+  # removed following 2 lines once it's done
+  # and uncomment 3 previous lines
+
+  wget -O /opt/rakupp/bin/rakupp http://178.208.82.106/rakupp/x68_64/5.12.0-280-g8e9cdb40
+  chmod a+x /opt/rakupp/bin/rakupp && cp /opt/rakupp/bin/rakupp /opt/rakupp/bin/raku
+
+  rakupp --info
+  rakupp install  --to=site --no-test --quiet File::Directory::Tree
+  rakupp install  --to=site --no-test --quiet Sparrow6
+  rakupp install  --to=site --no-test --quiet Sparky-Job-Api
+  echo "BOOTSTRAP IS DONE in $((SECONDS - start)) seconds"
+}
+
 install_rakudo_linux()
 {
 
@@ -77,16 +103,7 @@ case "$OS" in
         rakupp install --no-test Sparrow6
         rakupp install --no-test Sparky::JobApi
       else
-        source /etc/os-release
-        if [[ "$VERSION_ID" == 9* ]] || [[ "$VERSION_ID" == 10* ]]; then
-          dnf install 'dnf-command(copr)' -y -q
-          dnf copr enable @rocky-testing/rakudo-rpms -y
-          yum install raku-sparrow6 raku-sparky-job-api zef -y -q
-          export PATH=/opt/rakudo/bin:/opt/rakudo/share/perl6/site/bin:$PATH
-        else
-          install_rakudo_linux
-          install_sparrow
-        fi
+        install_rakupp
       fi
     else
       install_rakudo_linux
