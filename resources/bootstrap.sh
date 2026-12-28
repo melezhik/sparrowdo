@@ -15,7 +15,7 @@ install_rakupp()
 
   rakupp --info 1>/dev/null 2>/dev/null || \
   curl -fsSL https://raku.online/install.sh | \
-  sh -s -- --raku-alias --no-path --yes --dir /opt/rakupp > /dev/null
+  sh -s -- --version v5.13.0 --raku-alias --no-path --yes --dir /opt/rakupp > /dev/null
 
   rakupp --info
   rakupp install  --to=site --no-test --quiet File::Directory::Tree

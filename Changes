@@ -2,6 +2,11 @@ Revision history for Sparrowdo
 
 {{$NEXT}}
 
+0.0.60 2026-12-28T13:25:44Z
+
+  Pin rakupp version
+  in bootstrap
+
 0.0.59 2026-12-28T10:30:37Z
 
   Change bootstrap to
