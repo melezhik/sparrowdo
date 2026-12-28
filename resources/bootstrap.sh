@@ -13,7 +13,7 @@ install_rakupp()
 
   export PATH=/opt/rakupp/bin:/opt/rakupp/share/rakupp/site/bin:$PATH
 
-  rakupp upgrade || \
+  rakupp --info 1>/dev/null 2>/dev/null || \
   curl -fsSL https://raku.online/install.sh | \
   sh -s -- --raku-alias --no-path --yes --dir /opt/rakupp > /dev/null
 
