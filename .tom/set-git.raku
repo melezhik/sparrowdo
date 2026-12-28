@@ -2,7 +2,7 @@
 
 task-run "set git", "git-base", %(
   email => 'kibijel@gmail.com',
-  name  => 'sp1983',
+  name  => 'kibijel',
   config_scope => 'local',
   set_credential_cache => 'on'
 );
