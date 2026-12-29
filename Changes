@@ -2,6 +2,10 @@ Revision history for Sparrowdo
 
 {{$NEXT}}
 
+  Use RPM for rakupp
+  from @rocky-testing/rakudo-rpms
+  for Rocky Linux
+
 0.0.60 2026-12-28T13:25:44Z
 
   Pin rakupp version
