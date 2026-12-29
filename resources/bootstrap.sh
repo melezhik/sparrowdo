@@ -13,9 +13,13 @@ install_rakupp()
 
   export PATH=/opt/rakupp/bin:/opt/rakupp/share/rakupp/site/bin:$PATH
 
-  rakupp --info 1>/dev/null 2>/dev/null || \
-  curl -fsSL https://raku.online/install.sh | \
-  sh -s -- --version v5.13.0 --raku-alias --no-path --yes --dir /opt/rakupp > /dev/null
+  dnf install 'dnf-command(copr)' -y -q
+  dnf copr enable @rocky-testing/rakudo-rpms -y
+  yum install rakupp -y -q
+
+  #rakupp --info 1>/dev/null 2>/dev/null || \
+  #curl -fsSL https://raku.online/install.sh | \
+  #sh -s -- --version v5.13.0 --raku-alias --no-path --yes --dir /opt/rakupp > /dev/null
 
   rakupp --info
   rakupp install  --to=site --no-test --quiet File::Directory::Tree
